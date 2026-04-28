@@ -9,8 +9,10 @@ function createWindow() {
     height: 900,
     minWidth: 1200,
     minHeight: 700,
-    frame: true,
+    frame: false,
     backgroundColor: '#fff4f5',
+    transparent: false,
+    hasShadow: true,
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
@@ -20,6 +22,14 @@ function createWindow() {
   });
 
   mainWindow.loadFile(path.join(__dirname, 'renderer', 'index.html'));
+
+  mainWindow.on('maximize', () => {
+    mainWindow.webContents.send('window-maximized', true);
+  });
+
+  mainWindow.on('unmaximize', () => {
+    mainWindow.webContents.send('window-maximized', false);
+  });
 
   mainWindow.on('closed', function () {
     mainWindow = null;
@@ -66,4 +76,11 @@ ipcMain.on('close', () => {
   if (mainWindow) {
     mainWindow.close();
   }
+});
+
+ipcMain.handle('is-maximized', () => {
+  if (mainWindow) {
+    return mainWindow.isMaximized();
+  }
+  return false;
 });
