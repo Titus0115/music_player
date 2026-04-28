@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Search - Stellar Rhythm</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#fff4f5",
+                        "on-secondary-container": "#832148",
+                        "surface-container": "#ffe1e7",
+                        "on-error": "#ffefec",
+                        "primary-fixed-dim": "#fc5b6d",
+                        "surface-container-highest": "#ffd1dc",
+                        "on-error-container": "#520c00",
+                        "error-dim": "#b92902",
+                        "error": "#b02500",
+                        "inverse-surface": "#23020e",
+                        "surface-bright": "#fff4f5",
+                        "outline-variant": "#db9cad",
+                        "on-tertiary-fixed-variant": "#481e89",
+                        "on-tertiary-container": "#3f1180",
+                        "inverse-primary": "#fc5b6d",
+                        "outline": "#9e6777",
+                        "secondary-fixed-dim": "#ffadc4",
+                        "on-surface": "#4c212f",
+                        "on-secondary-fixed-variant": "#8f2a51",
+                        "on-primary-container": "#4e0011",
+                        "surface-container-high": "#ffd9e1",
+                        "primary-dim": "#9e1130",
+                        "on-secondary-fixed": "#690935",
+                        "inverse-on-surface": "#c98c9d",
+                        "error-container": "#f95630",
+                        "primary-fixed": "#ff7480",
+                        "on-primary-fixed": "#000000",
+                        "tertiary-fixed-dim": "#b68ffc",
+                        "on-background": "#4c212f",
+                        "primary": "#af213a",
+                        "on-primary": "#ffefef",
+                        "tertiary-container": "#c2a0ff",
+                        "on-tertiary": "#f9efff",
+                        "secondary-fixed": "#ffc1d1",
+                        "primary-container": "#ff7480",
+                        "on-surface-variant": "#804c5c",
+                        "surface-variant": "#ffd1dc",
+                        "surface-dim": "#ffc5d4",
+                        "secondary-dim": "#8e2950",
+                        "tertiary": "#6c46ae",
+                        "secondary-container": "#ffc1d1",
+                        "surface-container-low": "#ffecef",
+                        "surface": "#fff4f5",
+                        "surface-tint": "#af213a",
+                        "tertiary-fixed": "#c2a0ff",
+                        "on-secondary": "#ffeff1",
+                        "tertiary-dim": "#5f39a1",
+                        "secondary": "#9d365c",
+                        "on-tertiary-fixed": "#22004f",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#600017"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "display": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .glass-panel {
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+        }
+        .nav-item { cursor: pointer; }
+    </style>
+</head>
+<body class="bg-background text-on-surface overflow-hidden">
+<aside class="h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-[#fff4f5] dark:bg-[#23020e] flex flex-col p-6 space-y-8 z-50">
+    <div class="flex items-center space-x-3 mb-4">
+        <span class="text-xl font-black italic text-[#af213a] dark:text-[#ff7480] tracking-tighter">Stellar Rhythm</span>
+    </div>
+    <nav class="flex flex-col space-y-2">
+        <a class="nav-item flex items-center space-x-4 px-4 py-3 text-[#804c5c] dark:text-[#db9cad] font-['Inter'] tracking-tight text-sm font-medium hover:bg-[#ff7480]/10 dark:hover:bg-[#ff7480]/5 transition-colors rounded-xl transition-transform duration-200 scale-95 active:scale-90" data-page="home">
+            <span class="material-symbols-outlined">home</span>
+            <span>Home</span>
+        </a>
+        <a class="nav-item flex items-center space-x-4 px-4 py-3 text-[#804c5c] dark:text-[#db9cad] font-['Inter'] tracking-tight text-sm font-medium hover:bg-[#ff7480]/10 dark:hover:bg-[#ff7480]/5 transition-colors rounded-xl transition-transform duration-200 scale-95 active:scale-90" data-page="browse">
+            <span class="material-symbols-outlined">explore</span>
+            <span>Explore</span>
+        </a>
+        <a class="nav-item flex items-center space-x-4 px-4 py-3 text-[#804c5c] dark:text-[#db9cad] font-['Inter'] tracking-tight text-sm font-medium hover:bg-[#ff7480]/10 dark:hover:bg-[#ff7480]/5 transition-colors rounded-xl transition-transform duration-200 scale-95 active:scale-90" data-page="library">
+            <span class="material-symbols-outlined">library_music</span>
+            <span>Library</span>
+        </a>
+        <a class="nav-item flex items-center space-x-4 px-4 py-3 text-[#804c5c] dark:text-[#db9cad] font-['Inter'] tracking-tight text-sm font-medium hover:bg-[#ff7480]/10 dark:hover:bg-[#ff7480]/5 transition-colors rounded-xl transition-transform duration-200 scale-95 active:scale-90" data-page="radio">
+            <span class="material-symbols-outlined">radio</span>
+            <span>Radio</span>
+        </a>
+        <a class="nav-item flex items-center space-x-4 px-4 py-3 bg-[#ffc1d1] dark:bg-[#832148] text-[#832148] dark:text-[#ffc1d1] rounded-xl font-bold font-['Inter'] tracking-tight text-sm transition-transform duration-200 scale-95 active:scale-90" data-page="search">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">search</span>
+            <span>Search</span>
+        </a>
+        <a class="nav-item flex items-center space-x-4 px-4 py-3 text-[#804c5c] dark:text-[#db9cad] font-['Inter'] tracking-tight text-sm font-medium hover:bg-[#ff7480]/10 dark:hover:bg-[#ff7480]/5 transition-colors rounded-xl transition-transform duration-200 scale-95 active:scale-90" data-page="favorites">
+            <span class="material-symbols-outlined">favorite</span>
+            <span>Favorites</span>
+        </a>
+    </nav>
+    <div class="mt-auto pt-8">
+        <button class="w-full bg-primary text-on-primary py-3 rounded-full font-bold text-sm shadow-lg shadow-primary/20 hover:opacity-90 transition-all active:scale-95">
+            Upgrade to Pro
+        </button>
+        <div class="flex items-center space-x-3 mt-8 p-2 rounded-xl bg-surface-container-low">
+            <img alt="User Profile" class="w-10 h-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2ip226UEnk66NVdCJC4MEEadFWm4kBOH5LPq9WcwqS5TO7Fp1MPwLe6ROfFP0rQhQCtBc54792v6IvOi138B8btxHXcgPXs2sDy5dSDpQV6NwRiN29o_6AyTQdk1Sat-urvAB5JpU6k3sYHsbBkaSq7xrSxRSPv4TufpcDX2yxNvoTf4CRl_UT6v7gel-dQ6Rwr6t8VjL5NIXgdth7EDdBLlfsRSumgFnldARHNrTakUprvA6B_qcgVZHhp40_8rQ5sU_TtDTLtk"/>
+            <div class="overflow-hidden">
+                <p class="text-xs font-bold truncate">Premium Listener</p>
+                <p class="text-[10px] text-on-surface-variant">Profile</p>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<header class="fixed top-0 right-0 left-64 h-20 z-40 bg-[#fff4f5]/80 dark:bg-[#23020e]/80 backdrop-blur-2xl flex items-center justify-between px-12 w-full">
+    <div class="flex-1 max-w-xl">
+        <div class="relative group focus-within:ring-2 focus-within:ring-[#af213a]/20 rounded-full transition-all">
+            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+            <input id="search-input" class="w-full bg-surface-container-highest/50 border-none rounded-full py-3 pl-12 pr-6 text-sm focus:ring-0 placeholder:text-on-surface-variant/60" placeholder="Search artists, songs, or genres" type="text"/>
+        </div>
+    </div>
+    <div class="flex items-center space-x-6 text-[#804c5c] dark:text-[#db9cad]">
+        <button class="hover:text-[#af213a] transition-all p-2 rounded-full hover:bg-primary/5">
+            <span class="material-symbols-outlined">notifications</span>
+        </button>
+        <button class="hover:text-[#af213a] transition-all p-2 rounded-full hover:bg-primary/5">
+            <span class="material-symbols-outlined">settings</span>
+        </button>
+        <img alt="User Profile" class="w-10 h-10 rounded-full object-cover border-2 border-primary/10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQoyJrKfYaaLise8QxH5D9v9GjZoA3oj5B8ulU3_uTBwKd6nC1R4v2Z5qdiILJK65u0-V-YtQt7uyhV_VkLOxdxSlvHH3ZPqypWwscMYbZqq5_W5zg2JTA3EafZhXWG5_zu2MZM-0tMPsiu7fLcFZSEy06mvYI2CGIeFxNqHhp4X0m9oRYDAZeEPZuw7062YvNHqjTW3WMjvk8qebFtW6e1q3oK004GAsBex4aJwOm2JVUIKBhBlR2RSovaPIlQphE2G_e93Z8Xwc"/>
+    </div>
+</header>
+
+<main class="ml-64 mt-20 mb-24 p-12 overflow-y-auto h-[calc(100vh-176px)]">
+    <section class="mb-16">
+        <div class="flex justify-between items-end mb-8">
+            <div>
+                <h2 class="text-3xl font-display font-bold tracking-tight text-on-surface mb-1">Recent Searches</h2>
+                <p class="text-on-surface-variant text-sm">Pick up where you left off</p>
+            </div>
+            <button class="text-primary font-bold text-sm hover:underline">Clear History</button>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-8">
+            <div class="flex flex-col items-center group cursor-pointer">
+                <div class="relative w-32 h-32 mb-4">
+                    <img alt="Indie Soul" class="w-full h-full rounded-full object-cover shadow-xl group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDG6zoLf966XT0BqyieBgaEH6I6TjgsKi8MQ-Ep0MQds1BBlZ5jNH7hxu9gw24qlwo7pnEJUKRAAfCIzIRwcmaO8pqt_c8AsZOVnjxZgHDSqy3ffgOVSQ91alHNlEcDP0NHcsX-qTOV9W0uXji7Cj8lnylE48Ce1aqX6n7IAsun9RsD_Eapqi2Qzo59qtAUqBt21ceBW7CfpRCgKiWLaqV6UlD0_znhxNrt9VZP-Kn7Q41U53iYvp5WGHaMGIofuLVxDAsRlVwGx6E"/>
+                    <div class="absolute inset-0 bg-primary/20 rounded-full opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="material-symbols-outlined text-on-primary scale-150" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                    </div>
+                </div>
+                <span class="font-semibold text-sm text-center">Indie Soul</span>
+                <span class="text-xs text-on-surface-variant">Artist</span>
+            </div>
+            <div class="flex flex-col items-center group cursor-pointer">
+                <div class="relative w-32 h-32 mb-4">
+                    <img alt="Synthwave" class="w-full h-full rounded-full object-cover shadow-xl group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfHYKZ_9mTx74gzOGzQ-mFWv-8Eqthid450jT6YIBmeMsY6OHnUFFX8p2wziqC4VG_Ftqy0aLRAftGqbtcb63xZhou7DPTLCB0PLM4UDbmqpTn1a0PcgwMTFSBKcEun3oVKdj7UlYL0LZvqNQjC0mKEPdtMcQ6oaz-sGdigiawp0eunGCoIr4lFKuFpTtVZjBlUskkFazxobY7MpF2IUkk2_u40iWF9q-Sdgr81aiEwgdH2-L42eq3yjwEIEvTxChVEams8Q-RX2s"/>
+                    <div class="absolute inset-0 bg-primary/20 rounded-full opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="material-symbols-outlined text-on-primary scale-150" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                    </div>
+                </div>
+                <span class="font-semibold text-sm text-center">Synthwave</span>
+                <span class="text-xs text-on-surface-variant">Genre</span>
+            </div>
+            <div class="flex flex-col items-center group cursor-pointer">
+                <div class="relative w-32 h-32 mb-4">
+                    <img alt="Alternative" class="w-full h-full rounded-full object-cover shadow-xl group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzJsQiSFMH2jbNx7qwdByG59OpYal4MglQE1J5DM8tbVoe1Q4AmujpF7NK9kyXKnApnTxun_ZjaR0Bq1XWOh7tqIIzwY4KAaeP8s7hcelrF2TaflGSGydrZ39DuIvPRgaIhWWoKBdLpRxyPm77M5M5lRv8iMWP5K2aXV3cXxw6jXHas49p2Xf7Kc1c8PD189X0eCvXeAMYlMxeVdqUgA9zD5Kawm4QXyWGDq8iEAqLMnDCychAu1XTI0Bn8EN9UF63avKV22B37UU"/>
+                    <div class="absolute inset-0 bg-primary/20 rounded-full opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="material-symbols-outlined text-on-primary scale-150" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                    </div>
+                </div>
+                <span class="font-semibold text-sm text-center">Alternative</span>
+                <span class="text-xs text-on-surface-variant">Playlist</span>
+            </div>
+            <div class="flex flex-col items-center group cursor-pointer">
+                <div class="relative w-32 h-32 mb-4">
+                    <img alt="Lo-Fi Beats" class="w-full h-full rounded-full object-cover shadow-xl group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjfSzeNm2B_dn3QR-faVt_iMU9lsD8hVk6vfya9mVcgM78sfIj1KoSiql9Mron04opeqk7mmfbDsDvyxO2t3Pfn0E-gJCUk-gEs7oK56NCqOaUFpOF_tNwP7vpg8C8ixdbM3C-hyV0CZYaAWa7NjCutxb95fhXMulnLXETSl8iaZiHFaof4hmU26MrtoHufm31Ah80j5FZUO_JBMWaRid9XrX9sGipZvkAKNEG2-f5STALqyDI8jFX5nHVPOObiqCLUCQ24vBmgwY"/>
+                    <div class="absolute inset-0 bg-primary/20 rounded-full opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="material-symbols-outlined text-on-primary scale-150" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                    </div>
+                </div>
+                <span class="font-semibold text-sm text-center">Lo-Fi Beats</span>
+                <span class="text-xs text-on-surface-variant">Artist</span>
+            </div>
+            <div class="flex flex-col items-center group cursor-pointer">
+                <div class="relative w-32 h-32 mb-4">
+                    <img alt="Jazz Fusion" class="w-full h-full rounded-full object-cover shadow-xl group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIU3b-vGhkne9sL1RDJwqx6pSZoD4WPFpENKafSppI3ToMxUe_IVOzYCyfDLlfeZm6N6fPz2yg7x7pTR6sqhxgYreJNJQGve-E23A30hPV38lOG3vUgGpD1BT2CylzMmHJyyhibSqgloTDG9zUTytVJ5yDF5zQvUhOXZcE16AgdMZEkKJqA4ktyJtR1IbnpLo1G84tjZf8sgfPmO6MIMh-ygEqh46MN6lRBWTCc9grS6biZlfjO9KyKbuExcySWxNJ9EtD8Rgo7q4"/>
+                    <div class="absolute inset-0 bg-primary/20 rounded-full opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="material-symbols-outlined text-on-primary scale-150" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                    </div>
+                </div>
+                <span class="font-semibold text-sm text-center">Jazz Fusion</span>
+                <span class="text-xs text-on-surface-variant">Genre</span>
+            </div>
+            <div class="flex flex-col items-center group cursor-pointer">
+                <div class="relative w-32 h-32 mb-4">
+                    <img alt="Dream Pop" class="w-full h-full rounded-full object-cover shadow-xl group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZm1F59V-7ST6J3uwNnPlNrdGZZO57qZwk62h6-SC6C9bMTxTqq8n-MeNdwRQmiCIOTh-73E3GfheRcljQYbD5hNkRJYPdqsyLRmSHIm2fDq14vy9zDt5miQxEOr7nwAmxdhaSneCfQGcnGPtZYDUS2NCP5agQH05HnhktCo1uBfj6sUVfO8v1yn8uWSb_wKMu3FHDer8UNIyZFzvGwZlYUeRMAATxpridMPl816yA1_9r2dgft8Nh1OKCRZB0a6V3s3JA_ftEJTQ"/>
+                    <div class="absolute inset-0 bg-primary/20 rounded-full opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="material-symbols-outlined text-on-primary scale-150" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                    </div>
+                </div>
+                <span class="font-semibold text-sm text-center">Dream Pop</span>
+                <span class="text-xs text-on-surface-variant">Artist</span>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="text-3xl font-display font-bold tracking-tight text-on-surface mb-8">Browse Genres</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="col-span-1 md:col-span-2 lg:col-span-2 row-span-2 relative group overflow-hidden rounded-3xl bg-primary text-on-primary p-8 flex flex-col justify-between cursor-pointer">
+                <img class="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-60 group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBc2Ogi6mmpmeWltBQaMVFWr_rk9kw4WQ-NkZ5gZniGpeZ6CWSkDO5lZz-rKdJfVyBfFBrBj93RfqeK2m-IFrc4hqa1cI2H0Q_9ZI864PSPcmuuR9eIybqlUZqN4CePy2sVsJB3992O1wPJT7180SyD_qfBViLIrUZ0pPralvTWFClTfQGQl0MmBUIFrcA7032V9fnAOucGce9QNU4J8ehUjfZki_SnQ2Bdr_G2sndfzjryPVsFhV9I4tZ_ZoPhPE_IZMZpp3vu4bY"/>
+                <div class="relative z-10">
+                    <span class="px-3 py-1 rounded-full bg-on-primary/20 text-xs font-bold uppercase tracking-widest">Trending</span>
+                    <h3 class="text-5xl font-display font-black mt-4">Pop</h3>
+                </div>
+                <div class="relative z-10 flex items-center space-x-2">
+                    <span class="text-sm font-medium">1.2M Listeners this week</span>
+                    <span class="material-symbols-outlined">trending_up</span>
+                </div>
+            </div>
+            <div class="relative group overflow-hidden rounded-3xl bg-[#23020e] text-[#ff7480] h-48 flex items-center justify-center cursor-pointer">
+                <img class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBC7Hyrv9PS1TMqO-ZtM9RbuGx3hoMyrak6wECJbtZFntwRWv4qdPMpNc8e_xnON3z2LmxElUW-pf5P3xesV1mnGigoJoGRzXDRC8MVuLsSBGyuarCtMJ6yKtfuNeP47MF_n9GsmUFQoCYmrU92ybsoEFPfM0XTlpvNTMPRfbQSsKNu9gRPdYCrr6gy7eowhbv5RtaxDvOZIQK4qPSIVmNTlZvY23fW01l0II9plks1AFCZQZEtigSMETBTkCFYirUmxzQSyt3o8KY"/>
+                <h3 class="relative z-10 text-3xl font-display font-black italic">ROCK</h3>
+            </div>
+            <div class="relative group overflow-hidden rounded-3xl bg-[#6c46ae] text-[#f9efff] h-48 flex items-center justify-center cursor-pointer">
+                <img class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD43bElghslPiU3Yn_-aDHzXRYlitYzoY675_P_AYh1QDSSynr14oNcchBsrR_2OIXXn6c61jLhcntH90Jlb1usyh_s3URiWYyM98gAVoQ2mhXFpspS29d5pH3Tf8SU6ovar35NLw37CJQsFZE6VY67Ao3uNXUGNuOgGJdxBpC4sCJulsf8C0hviF1y5nmQZU1SpSnzICTV-zZsB2oFQLWVv5L3aEg83DgGsK8UXWIpObshWa-_LY-MDF6nijUrsjSNjsxntpKZv0k"/>
+                <h3 class="relative z-10 text-3xl font-display font-black">R&amp;B</h3>
+            </div>
+            <div class="relative group overflow-hidden rounded-3xl bg-secondary-container text-on-secondary-container h-48 flex items-center justify-center cursor-pointer">
+                <img class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPXRbif9WP5g5cT7OAsK1ke8h5Vgh9wkw0snMGayl7D_P0K1kiW2mQdPAUpMLVgz7w8sf1QcY0nKZB6iH2TPJ63YKpQmK62I8JVlNwdziEH2SupQFqJPegVRXfnUSi_Ud2UzHZKBjXLowCAWgG4Tqeuctz8O_uy5JstDSBVbpZpdywU2B1o3R-nxBG7AyRz6pJak_-L-LkQJuqX5JfjRnWxnYQbKx-8zPrJAqq-V5KhSSZDUtB2XSVIx57YMVcpJk9OHP60o16W2I"/>
+                <h3 class="relative z-10 text-2xl font-display font-black tracking-widest">ELECTRONIC</h3>
+            </div>
+            <div class="relative group overflow-hidden rounded-3xl bg-surface-container-highest text-on-surface h-48 flex items-center justify-center cursor-pointer">
+                <img class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzPxqhmBKUbMjlqHMdooaXleqnm9nVdiCtRuZH-trThO6vJpCWcoyS4s4hrV_rxRew_4xODCf2AGXrKJuM67OHrYPZZdh9JBPf3BZHB8l6Gz16fBpe-N_yjIVaRb7sT6YS9OLBkMtL7cV0ctl3iPbekJYacGzyxKZ1dlagBDsfryPNgJH9B8O19mGHZrqc24Kv_VjoN83_QEi8HRzojdlfqIBXQuabNMzHcE9DqDHzdL-Tf_dDfwm5uR34RsXndWtu63kPl7oF6UQ"/>
+                <h3 class="relative z-10 text-3xl font-display font-black">PODCASTS</h3>
+            </div>
+            <div class="relative group overflow-hidden rounded-3xl bg-[#af213a] text-on-primary h-48 flex items-center justify-center cursor-pointer">
+                <h3 class="relative z-10 text-3xl font-display font-black">SOUL</h3>
+            </div>
+            <div class="relative group overflow-hidden rounded-3xl bg-[#db9cad] text-inverse-surface h-48 flex items-center justify-center cursor-pointer">
+                <h3 class="relative z-10 text-3xl font-display font-black tracking-tighter">Indie</h3>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="fixed bottom-0 left-0 w-full h-24 z-50 bg-[#fff4f5]/90 dark:bg-[#23020e]/90 backdrop-blur-3xl shadow-[0_-10px_40px_rgba(76,33,47,0.06)] flex items-center justify-between px-10">
+    <div class="bg-gradient-to-r from-[#af213a] to-[#ff7480] h-[2px] top-0 absolute w-full"></div>
+    <div class="flex items-center space-x-4 w-1/3">
+        <img alt="Now Playing" class="w-14 h-14 rounded-xl object-cover shadow-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrauKmsMoZGnqIdnOzJWU3uPKVf4I0WjygcqAoHS9Eaqh7K2iuZvNkxh_jxJerlWu2_0w9HwdLngBcYucMruALHa6V06uDIn9f6OSBnay1RLnBTp3il_uI2l-Cj9ZBnsb78oLcE1uGLCBtuXgifDkgfDoZ2u7tPgk-8fQ-JSVPRN0DQ8lQBTQEN8NwPD4F8x94jx-Cfrol_4S1pnHXrx0VnhuZWyLpQGvHURetFkcewRp1LedIIr3wwXFMim-6VuPzMbAPX6MVDWE"/>
+        <div>
+            <p class="font-bold text-sm text-[#af213a] dark:text-[#ff7480]">Neon Nights</p>
+            <p class="text-xs text-[#804c5c] dark:text-[#db9cad]">Synthwave Explorer</p>
+        </div>
+        <button class="text-[#af213a] dark:text-[#ff7480]">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+        </button>
+    </div>
+    <div class="flex flex-col items-center space-y-2 w-1/3">
+        <div class="flex items-center space-x-8 text-[#804c5c] dark:text-[#db9cad]">
+            <button class="hover:text-[#af213a] transition-all"><span class="material-symbols-outlined">shuffle</span></button>
+            <button class="hover:text-[#af213a] transition-all"><span class="material-symbols-outlined">skip_previous</span></button>
+            <button id="play-pause-btn" class="bg-[#af213a] text-white p-3 rounded-full hover:scale-105 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+            </button>
+            <button class="hover:text-[#af213a] transition-all"><span class="material-symbols-outlined">skip_next</span></button>
+            <button class="hover:text-[#af213a] transition-all"><span class="material-symbols-outlined">repeat</span></button>
+        </div>
+        <div class="flex items-center space-x-3 w-full max-w-md">
+            <span class="text-[10px] text-on-surface-variant font-bold">2:14</span>
+            <div class="flex-1 h-1 bg-surface-container rounded-full relative overflow-hidden" id="progress-bar">
+                <div id="progress-fill" class="absolute left-0 top-0 bottom-0 bg-primary w-1/2"></div>
+            </div>
+            <span class="text-[10px] text-on-surface-variant font-bold">4:05</span>
+        </div>
+    </div>
+    <div class="flex items-center justify-end space-x-6 w-1/3">
+        <div class="flex items-center space-x-4">
+            <button class="text-[#af213a] dark:text-[#ff7480] flex flex-col items-center opacity-100">
+                <span class="material-symbols-outlined">play_circle</span>
+                <span class="font-['Inter'] text-[8px] uppercase tracking-widest font-bold mt-1">Now Playing</span>
+            </button>
+            <button class="text-[#804c5c] dark:text-[#db9cad] opacity-60 hover:opacity-100 transition-opacity flex flex-col items-center">
+                <span class="material-symbols-outlined">description</span>
+                <span class="font-['Inter'] text-[8px] uppercase tracking-widest font-bold mt-1">Lyrics</span>
+            </button>
+            <button class="text-[#804c5c] dark:text-[#db9cad] opacity-60 hover:opacity-100 transition-opacity flex flex-col items-center">
+                <span class="material-symbols-outlined">queue_music</span>
+                <span class="font-['Inter'] text-[8px] uppercase tracking-widest font-bold mt-1">Queue</span>
+            </button>
+        </div>
+        <div class="flex items-center space-x-2 text-[#804c5c]">
+            <span class="material-symbols-outlined text-sm">volume_up</span>
+            <div class="w-24 h-1 bg-surface-container rounded-full overflow-hidden">
+                <div class="h-full bg-outline w-3/4"></div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const navItems = document.querySelectorAll('.nav-item');
+    const currentPage = 'search';
+    
+    navItems.forEach(item => {
+        item.addEventListener('click', () => {
+            const page = item.dataset.page;
+            if (page !== currentPage) {
+                window.location.href = `${page}.html`;
+            }
+        });
+    });
+
+    let isPlaying = false;
+    const playPauseBtn = document.getElementById('play-pause-btn');
+    
+    playPauseBtn.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        const icon = playPauseBtn.querySelector('span');
+        if (isPlaying) {
+            icon.textContent = 'pause';
+        } else {
+            icon.textContent = 'play_arrow';
+        }
+    });
+
+    const searchInput = document.getElementById('search-input');
+    searchInput.focus();
+</script>
+</body>
+</html>
